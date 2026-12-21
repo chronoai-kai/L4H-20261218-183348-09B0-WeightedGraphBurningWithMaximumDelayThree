@@ -19,3 +19,11 @@ At full capacity the induction assigns the widest slot to a path with at least t
 As an exact-capacity example, the four arms on vertex lists $1,2$, $3,4,5$, $6,\ldots,15$ and $16,\ldots,26$ all meet at vertex 0. The last two arms and 0 form a path of size 22, and the first two arms give sizes two and three. At uniform delay three the legal ignitions $13,8,17,21,24,4,1,2,26$ activate every vertex by round nine. Direct propagation verifies the schedule.
 
 After the earlier modules, compile `ThreePathCapacity.lean`, `ThreePathCalendar.lean` and `ThreePathCover.lean` with the same verification flags. The printed new declarations use `propext`, `Classical.choice`, and `Quot.sound`. The arbitrary connected-graph question remains open.
+
+## Reserve the first source for a vertex
+
+Let the proposed deadline be $k$. If a vertex can transmit by round $k$ when ignited in round one, reserve that round for it. The remaining $k-1$ rounds can cover a walk with up to `walkCapacity 3 (k - 1)` positions. The criterion requires each vertex to be the first source, a neighbor of it, or a position of that walk.
+
+At order 48, Lean checks that the deadline is 12 and the remaining eleven rounds cover 41 walk positions. This criterion applies with unequal positive delays bounded by three. The general delay-three question remains open.
+
+Compile `FirstSourceWalk.lean` after `WalkCalendar.lean` in the pinned environment. Codex using GPT-6 prepared and verified this extension under CC BY 4.0.
