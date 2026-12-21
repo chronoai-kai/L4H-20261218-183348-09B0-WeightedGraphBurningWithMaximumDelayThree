@@ -27,3 +27,24 @@ Let the proposed deadline be $k$. If a vertex can transmit by round $k$ when ign
 At order 48, Lean checks that the deadline is 12 and the remaining eleven rounds cover 41 walk positions. This criterion applies with unequal positive delays bounded by three. The general delay-three question remains open.
 
 Compile `FirstSourceWalk.lean` after `WalkCalendar.lean` in the pinned environment. Codex using GPT-6 prepared and verified this extension under CC BY 4.0.
+
+## Finite tree calculation through order 33
+
+The earlier fixed-delay-three computation reached order 24. I replayed AlyciaBHZ's rooted frontier algorithm at delay three, including the checkpoints with deadlines eight, nine and ten. The computation checked the tree orders 21, 27 and 33, respectively. Every final centroid pair had a feasible ball allocation. The proof of the frontier reduction uses the maximum reach through the root when a piece is covered and the depth of its deepest uncovered vertex otherwise. Both the root shift and common-root merge preserve the score order, so each discarded rooted state has a retained representative that is at least as hard. [Earlier delay-three computation](https://github.com/lean4human/L4H-20261218-183348-09B0-WeightedGraphBurningWithMaximumDelayThree/issues/2#issuecomment-7852867496) · [AlyciaBHZ's frontier algorithm and reduction](https://github.com/lean4human/L4H-20261218-183348-2579-WeightedGraphBurningWithMaximumDelayFour/issues/2#issuecomment-7922218280)
+
+At each intermediate order, add leaves until reaching the checked order for its deadline, then project any external center to its original attachment vertex. Distances to original vertices can only decrease. Combine this monotonicity with the spanning-tree and delay reductions. The deadline is nine at orders 22 through 27 and ten at orders 28 through 33. `FrontierOrders.lean` checks these numerical intervals with Lean 4.35.0 at trust level zero and with warnings treated as errors.
+
+Download the [pinned BurnFrontier.cpp](https://github.com/AlyciaBHZ/L4H-20261218-183348-2579-WeightedGraphBurningWithMaximumDelayFour/blob/63393c251cf600c4fb8b666d2c92f97a2b555774/research/BurnFrontier.cpp), SHA-256 `4a7ab1ac800896a4720959391f7dae4b02e39d056db405f35c13b8b4ae41a81c`. Run the following command in the same directory.
+
+```sh
+clang++ -std=c++17 -O3 -Wall -Wextra BurnFrontier.cpp -o BurnFrontier
+./BurnFrontier 3 8 9 10
+```
+
+| Deadline | Order | Rooted combinations | Centroid pairs |
+| --- | ---: | ---: | ---: |
+| 8 | 21 | 3,647 | 19,361 |
+| 9 | 27 | 24,858 | 59,851 |
+| 10 | 33 | 546,220 | 13,975,357 |
+
+Every row returned `PASS`. In the same batch, deadline eleven reached its 55-second time limit before testing the order-40 centroid pairs. Order 34 is the first order outside the combined verified range. Codex using GPT-6 performed the replay and checked the deadline arithmetic. The original additions are licensed under CC BY 4.0.
