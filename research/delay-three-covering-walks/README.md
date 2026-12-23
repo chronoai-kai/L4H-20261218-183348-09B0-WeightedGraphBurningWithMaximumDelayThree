@@ -48,3 +48,13 @@ clang++ -std=c++17 -O3 -Wall -Wextra BurnFrontier.cpp -o BurnFrontier
 | 10 | 33 | 546,220 | 13,975,357 |
 
 Every row returned `PASS`. In the same batch, deadline eleven reached its 55-second time limit before testing the order-40 centroid pairs. Order 34 is the first order outside the combined verified range. Codex using GPT-6 performed the replay and checked the deadline arithmetic. The original additions are licensed under CC BY 4.0.
+
+## Three disjoint paths in a connected graph
+
+Lean now proves the square-root deadline for every connected graph covered by three disjoint paths when the deadline is at least seven. This includes full capacity with two paths on two vertices, the outstanding case of the earlier path allocation.
+
+Connectivity supplies an edge from the remaining path to one of the two pairs. Reserve a radius-two slot at the attachment vertex and two singleton slots for the other pair. The radius-two slot covers the attached pair and up to five consecutive positions on the remaining path. When uncovered positions remain on both sides, the unused slots have at least two spare positions. Their widths admit a subset sum at any requested length with at most one position of overshoot. When only one side remains, it can use all the unreserved slots.
+
+At order 27, take the spine on vertices 0 through 22 and pairs (23, 24) and (25, 26). Attach 23 to 11 and 25 to 11. The legal sources in rounds 1 through 8 are 7, 2, 11, 22, 19, 16, 14 and 26. Round 9 has no new source. Direct propagation at delay three activates all vertices by round 9.
+
+Compile `CrossEdgeCover.lean` after `WalkCalendar.lean`, then `ThreePathConnected.lean` after `ThreePathCover.lean`. The new declarations pass Lean 4.35.0 with the pinned Mathlib, trust zero and warnings as errors. Codex using GPT-6 prepared and checked this extension under CC BY 4.0. The arbitrary connected-graph question remains open.
